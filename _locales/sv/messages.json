@@ -20,11 +20,11 @@
     "description": "Button text (adding filters, limits and such)"
   },
   "add_paused_once": {
-    "message": "Lägg bara till som pausad den här gången",
+    "message": "Lägg till i pausat läge bara den här gången",
     "description": "Checkbox label"
   },
   "add_paused_question": {
-    "message": "Vill du komma ihåg detta beslut och alltid lägga till nya hämtningar som pausade från och med nu?",
+    "message": "Vill du spara det här valet och alltid lägga till nya hämtningar som pausade?",
     "description": "Messagebox text"
   },
   "add_paused_title": {
@@ -36,11 +36,11 @@
     "description": "Button text"
   },
   "batch_batch": {
-    "message": "Batchhämtning",
+    "message": "Hämta hela serien",
     "description": "Button text"
   },
   "batch_desc": {
-    "message": "Den aktuella webbadressen verkar innehålla instruktioner för en batchhämtning.",
+    "message": "Webbadressen verkar innehålla ett mönster för en serie hämtningar.",
     "description": ""
   },
   "batch_items": {
@@ -52,15 +52,15 @@
     "description": "Messagebox info text for batch confirmations"
   },
   "batch_question": {
-    "message": "Vill du lägga till detta som en batchhämtning eller som en enda hämtning?",
+    "message": "Vill du lägga till hela serien eller bara en enda hämtning?",
     "description": "Messagebox info text for batch confirmations"
   },
   "batch_single": {
-    "message": "Enstaka hämtning",
+    "message": "Hämta en enda fil",
     "description": "Button text for batch confirmation"
   },
   "batch_title": {
-    "message": "Batchhämtning",
+    "message": "Hämta en serie filer",
     "description": "Messagebox title for batch confirmations"
   },
   "cancel": {
@@ -80,12 +80,16 @@
     "description": "Error message when an input field is empty but has to have a value"
   },
   "change_later_reminder": {
-    "message": "Du kan senare ändra detta beslut i Inställningarna",
+    "message": "Du kan ändra det här valet senare i inställningarna.",
     "description": "Checkbox label text for decision confirmations"
   },
   "check_selected_items": {
-    "message": "Markera valda objekt",
+    "message": "Kryssa i de markerade raderna",
     "description": "Menu text"
+  },
+  "clear_filter": {
+    "message": "Rensa filtret",
+    "description": "Manager-Column-Menu: Clear filter"
   },
   "colConnections": {
     "message": "Samtidiga anslutningar",
@@ -96,11 +100,15 @@
     "description": "Table column in manager"
   },
   "colETA": {
-    "message": "Uppsk. tid",
+    "message": "Tid kvar",
     "description": "Table column in manager"
   },
+  "colFileExtension": {
+    "message": "Filändelse",
+    "description": "Column header for the File Extension column in the select window"
+  },
   "colNameURL": {
-    "message": "Namn/Webbadress",
+    "message": "Namn/webbadress",
     "description": "Table column in manager"
   },
   "colPercent": {
@@ -134,6 +142,10 @@
   "conflict_rename": {
     "message": "Byt namn",
     "description": "Option text; prefs/general"
+  },
+  "copy_download_url": {
+    "message": "Kopiera hämtningslänk",
+    "description": "User action (menu item) to copy a download URL in the manage"
   },
   "CRASH": {
     "message": "Internt webbläsarfel",
@@ -212,7 +224,7 @@
     "description": "Description (keep it short); e.g. the description column in select"
   },
   "disable_other_filters": {
-    "message": "Inaktivera andra",
+    "message": "Inaktivera övriga filter",
     "description": "Checkbox label. Keep it short"
   },
   "donate": {
@@ -224,7 +236,7 @@
     "description": "Status text"
   },
   "download": {
-    "message": "Hämta",
+    "message": "Hämtning",
     "description": "Download (noun); e.g. Download column in select"
   },
   "download_verb": {
@@ -252,7 +264,7 @@
     "description": "Menu text"
   },
   "dta_regular_selection": {
-    "message": "Spara val med DownThemAll!",
+    "message": "Spara markeringen med DownThemAll!",
     "description": "Menu text"
   },
   "dta_turbo": {
@@ -276,7 +288,7 @@
     "description": "Menu text"
   },
   "dta_turbo_selection": {
-    "message": "Spara val med OneClick!",
+    "message": "Spara markeringen med OneClick!",
     "description": "Menu text"
   },
   "error_invalidMask": {
@@ -284,7 +296,7 @@
     "description": "Error message; single/select window"
   },
   "error_invalidReferrer": {
-    "message": "Ogiltig hänvisning",
+    "message": "Ogiltig hänvisningsadress",
     "description": "Error message; single window"
   },
   "error_invalidURL": {
@@ -296,7 +308,7 @@
     "description": "Error Message; select/single window"
   },
   "error_nodotsinpath": {
-    "message": "Punkter (.) i undermappar stöds inte av webbläsare",
+    "message": "Namnet på en undermapp får inte bestå av enbart punkter.",
     "description": "Error Message; select/single window"
   },
   "error_noItemsSelected": {
@@ -311,8 +323,12 @@
     "message": "Exportera som aria2-lista",
     "description": "menu text"
   },
+  "export_json": {
+    "message": "Exportera som JSON",
+    "description": "menu text"
+  },
   "export_metalink": {
-    "message": "Exportera som metalänk",
+    "message": "Exportera som Metalink",
     "description": "menu text"
   },
   "export_text": {
@@ -320,15 +336,15 @@
     "description": "menu text"
   },
   "extensionDescription": {
-    "message": "Bulkhämtaren för din webbläsare",
+    "message": "Hämta flera filer samtidigt i din webbläsare",
     "description": "DownThemAll! tagline, displayed in about:addons; Please do NOT refer to a specific browser such as firefox, as we will probably support more than one"
   },
   "fastfiltering": {
-    "message": "Snabb filtrering",
+    "message": "Snabbfilter",
     "description": "Label for Fast Filtering input"
   },
   "fastfilter_placeholder": {
-    "message": "Jokertecken eller reguljärt uttryck",
+    "message": "Mönster med jokertecken eller reguljärt uttryck",
     "description": "Placeholder for fastfilter inputs"
   },
   "FILE_FAILED": {
@@ -364,11 +380,11 @@
     "description": "Message box checkbox label"
   },
   "finishing": {
-    "message": "Efterbehandling",
+    "message": "Slutförs",
     "description": "Status text"
   },
   "force_start": {
-    "message": "Tvinga start",
+    "message": "Tvinga fram start",
     "description": "Menu text"
   },
   "import": {
@@ -383,8 +399,12 @@
     "message": "Ogiltig domän",
     "description": "Error message in prefs/network"
   },
+  "invert_filter": {
+    "message": "Invertera filtret",
+    "description": "Manager-Column-Menu: Invert filter"
+  },
   "invert_selection": {
-    "message": "Invertera urval",
+    "message": "Invertera markeringen",
     "description": "Menu text"
   },
   "key_alt": {
@@ -428,7 +448,7 @@
     "description": "Menu text"
   },
   "manager_status_items": {
-    "message": "Slutförde $COMPLETE$ av $TOTAL$ hämtningar ($SHOWING$ visade), $RUNNING$ körs",
+    "message": "Färdiga hämtningar: $COMPLETE$ av $TOTAL$ ($SHOWING$ visas, $RUNNING$ pågår)",
     "description": "Status bar text; manager",
     "placeholders": {
       "complete": {
@@ -504,7 +524,7 @@
     "description": "Donation button"
   },
   "noitems_label": {
-    "message": "Inga valda objekt",
+    "message": "Inga rader är ikryssade",
     "description": "Status bar text in select"
   },
   "no_links": {
@@ -512,7 +532,7 @@
     "description": "Notification text"
   },
   "numitems_label": {
-    "message": "$ITEMS$ objekt valda…",
+    "message": "Antal ikryssade rader: $ITEMS$",
     "description": "Status bar text in select; Number of items selected (label)",
     "placeholders": {
       "items": {
@@ -558,7 +578,7 @@
     "description": "Action for pausing a download"
   },
   "prefs_conflicts": {
-    "message": "När en fil finns",
+    "message": "Om filen redan finns",
     "description": "Preferences/General; group text"
   },
   "prefs_short": {
@@ -570,19 +590,19 @@
     "description": "Window/tab title; Preferences"
   },
   "pref_add_paused": {
-    "message": "Lägg till nya hämtningar pausade i stället för att starta dem omedelbart",
+    "message": "Lägg till nya hämtningar som pausade i stället för att starta dem direkt",
     "description": "Preferences/General"
   },
   "pref_button_type": {
-    "message": "DownThemAll! knapp:",
+    "message": "När du klickar på DownThemAll!-knappen:",
     "description": "label"
   },
   "pref_button_type_dta": {
-    "message": "DownThemAll! urval",
+    "message": "Välj hämtningar",
     "description": "label"
   },
   "pref_button_type_manager": {
-    "message": "Öppna hanterare",
+    "message": "Öppna hanteraren",
     "description": "label"
   },
   "pref_button_type_popup": {
@@ -610,11 +630,11 @@
     "description": "Preferences/General; group text"
   },
   "pref_manager_in_popup": {
-    "message": "Öppna hanteraren i ett nytt popup-fönster",
+    "message": "Öppna hanteraren i ett nytt popupfönster",
     "description": "checkbox text"
   },
   "pref_manager_tooltip": {
-    "message": "Visa verktygstips i hanterarens flikar",
+    "message": "Visa verktygstips för hämtningar i hanteraren",
     "description": "Preferences/General"
   },
   "pref_netglobal": {
@@ -626,7 +646,7 @@
     "description": "Preferences/General"
   },
   "pref_queueing": {
-    "message": "Köande hämtningar",
+    "message": "Hämtningskö",
     "description": "Preferences/General; group text"
   },
   "pref_queue_notification": {
@@ -638,11 +658,11 @@
     "description": "Preferences/General"
   },
   "pref_retries": {
-    "message": "Antal omförsök av hämtningar vid tillfälliga fel",
+    "message": "Antal nya försök vid tillfälliga hämtningsfel",
     "description": "pref text"
   },
   "pref_retry_time": {
-    "message": "Försök igen varje (i minuter)",
+    "message": "Tid mellan försök (minuter)",
     "description": "pref text"
   },
   "pref_show_urls": {
@@ -654,7 +674,7 @@
     "description": "checkbox text"
   },
   "pref_text_links": {
-    "message": "Försök hitta länkar i webbplatstexten (långsammare)",
+    "message": "Leta efter länkar i sidans text (långsammare)",
     "description": "Preferences/General"
   },
   "pref_theme": {
@@ -666,7 +686,7 @@
     "description": "option text"
   },
   "pref_theme_default": {
-    "message": "System/Webbläsare",
+    "message": "Systemets eller webbläsarens tema",
     "description": "option text"
   },
   "pref_theme_light": {
@@ -700,7 +720,7 @@
     "description": "Notification text"
   },
   "referrer": {
-    "message": "Hänvisning",
+    "message": "Hänvisningsadress",
     "description": "Label for \"Referrer\""
   },
   "remember": {
@@ -720,11 +740,11 @@
     "description": "Messagebox text"
   },
   "remove_batch_downloads": {
-    "message": "Ta bort aktuell batch",
+    "message": "Ta bort hämtningar i samma grupp",
     "description": "Menu text"
   },
   "remove_batch_downloads_question": {
-    "message": "Vill du ta bort alla hämtningar från samma batch som den valda hämtningen?",
+    "message": "Vill du ta bort alla hämtningar i samma grupp som den markerade hämtningen?",
     "description": "Messagebox text"
   },
   "remove_complete_downloads": {
@@ -746,7 +766,7 @@
     }
   },
   "remove_complete_selection_downloads_question": {
-    "message": "Vill du ta bort alla färdiga hämtningar i det aktuella valet?",
+    "message": "Vill du ta bort alla färdiga hämtningar bland de markerade?",
     "description": "Messagebox text"
   },
   "remove_domain_complete_downloads": {
@@ -764,7 +784,7 @@
     }
   },
   "remove_domain_downloads": {
-    "message": "Ta bort aktuell domän",
+    "message": "Ta bort hämtningar från aktuell domän",
     "description": "Menu text"
   },
   "remove_domain_downloads_question": {
@@ -828,11 +848,11 @@
     "description": "Messagebox text"
   },
   "remove_selected_complete_downloads": {
-    "message": "Ta bort färdiga i valet",
+    "message": "Ta bort färdiga bland de markerade",
     "description": "Menu text"
   },
   "remove_selected_complete_downloads_question": {
-    "message": "Vill du ta bort alla färdiga hämtningar i det aktuella valet?",
+    "message": "Vill du ta bort alla färdiga hämtningar bland de markerade?",
     "description": "Messagebox text"
   },
   "remove_selected_downloads": {
@@ -844,19 +864,19 @@
     "description": "UI for renaming; currently unused"
   },
   "renamer_batch": {
-    "message": "Batchnummer",
+    "message": "Gruppnummer",
     "description": "Mask text; see mask button"
   },
   "renamer_d": {
-    "message": "Tillagt datum - dag",
+    "message": "Dag då hämtningen lades till",
     "description": "Mask text; see mask button"
   },
   "renamer_date": {
-    "message": "Tillagt datum",
+    "message": "Datum och tid då hämtningen lades till",
     "description": "Mask text; see mask button"
   },
   "renamer_domain": {
-    "message": "Domännamn (TLD)",
+    "message": "Registrerat domännamn",
     "description": "Mask text; see mask button"
   },
   "renamer_ext": {
@@ -864,7 +884,7 @@
     "description": "Mask text; see mask button"
   },
   "renamer_hh": {
-    "message": "Tillagt datum - timme",
+    "message": "Timme då hämtningen lades till",
     "description": "Mask text; see mask button"
   },
   "renamer_host": {
@@ -872,19 +892,19 @@
     "description": "Mask text; see mask button"
   },
   "renamer_idx": {
-    "message": "Objektnummer inom batch",
+    "message": "Hämtningens nummer i gruppen",
     "description": "Mask text; see mask button"
   },
   "renamer_info": {
-    "message": "Om du lägger till \"flat\", till exempel flatsubdirs, ersätts alla snedstreck i värdet så att inga mappar skapas",
+    "message": "Lägg till ”flat” först i taggen, som i *flatsubdirs*, för att ersätta snedstreck med bindestreck så att inga undermappar skapas.",
     "description": "Mask text; see mask button; do NOT translate any mentions of \"flat\"!"
   },
   "renamer_m": {
-    "message": "Tillagt datum - månad",
+    "message": "Månad då hämtningen lades till",
     "description": "Mask text; see mask button"
   },
   "renamer_mm": {
-    "message": "Tillagt datum - minut",
+    "message": "Minut då hämtningen lades till",
     "description": "Mask text; see mask button"
   },
   "renamer_name": {
@@ -896,7 +916,7 @@
     "description": "Mask text; see mask button"
   },
   "renamer_pagetitle": {
-    "message": "Sidans titeltext",
+    "message": "Sidans titel",
     "description": "Mask text; see mask button"
   },
   "renamer_qstring": {
@@ -904,39 +924,39 @@
     "description": "Mask text; see mask button"
   },
   "renamer_ref": {
-    "message": "Hänvisning",
+    "message": "Hänvisningsadress",
     "description": "Mask text; see mask button"
   },
   "renamer_refdomain": {
-    "message": "Hänvisningsdomännamn (TLD)",
+    "message": "Den hänvisande sidans registrerade domännamn",
     "description": "Mask text; see mask button"
   },
   "renamer_refext": {
-    "message": "Hänvisningsfiländelse",
+    "message": "Den hänvisande sidans filändelse",
     "description": "Mask text; see mask button"
   },
   "renamer_refhost": {
-    "message": "Hänvisningsvärdnamn",
+    "message": "Den hänvisande sidans värdnamn",
     "description": "Mask text; see mask button"
   },
   "renamer_refname": {
-    "message": "Hänvisningsfilnamn",
+    "message": "Den hänvisande sidans filnamn",
     "description": "Mask text; see mask button"
   },
   "renamer_refqstring": {
-    "message": "Hänvisningsförfrågesträng",
+    "message": "Den hänvisande sidans frågesträng",
     "description": "Mask text; see mask button"
   },
   "renamer_refsubdirs": {
-    "message": "Hänvisningssökväg",
+    "message": "Den hänvisande sidans sökväg",
     "description": "Mask text; see mask button"
   },
   "renamer_refurl": {
-    "message": "Hänvisningswebbadress (utan protokoll)",
+    "message": "Hänvisningsadress (utan protokoll)",
     "description": "Mask text; see mask button"
   },
   "renamer_ss": {
-    "message": "Tillagt datum - sekund",
+    "message": "Sekund då hämtningen lades till",
     "description": "Mask text; see mask button"
   },
   "renamer_subdirs": {
@@ -960,7 +980,7 @@
     "description": "Mask text; see mask button"
   },
   "renamer_y": {
-    "message": "Tillagt datum - år",
+    "message": "År då hämtningen lades till",
     "description": "Mask text; see mask button"
   },
   "renmask": {
@@ -972,19 +992,19 @@
     "description": "Button text; pref window"
   },
   "reset_confirmations": {
-    "message": "Återställ ihågkomna bekräftelser",
+    "message": "Återställ sparade svar i bekräftelsedialoger",
     "description": "Button text; pref/General"
   },
   "reset_confirmations_done": {
-    "message": "Alla tidigare ihågkomna bekräftelser har återställts!",
+    "message": "Alla sparade svar i bekräftelsedialoger har återställts.",
     "description": "Messagebox text; pref/General"
   },
   "reset_layouts": {
-    "message": "Återställ anpassningar på användargränssnittet",
+    "message": "Återställ gränssnittets layout",
     "description": "Button text; pref/General"
   },
   "reset_layouts_done": {
-    "message": "Alla tidigare ihågkomna layoutanpassningar har återställts! Du kan behöva uppdatera fönster/flikar.",
+    "message": "Alla layoutanpassningar har återställts. Du kan behöva läsa om fönster eller flikar.",
     "description": "Messagebox text; pref/General"
   },
   "resume_download": {
@@ -1018,15 +1038,15 @@
     "description": "Placeholder text; manager status search field"
   },
   "select_all": {
-    "message": "Välj alla",
+    "message": "Markera alla",
     "description": "Menu text; e.g. select context"
   },
   "select_checked": {
-    "message": "Välj markerade",
+    "message": "Markera ikryssade rader",
     "description": "Menu text; select context"
   },
   "select_none": {
-    "message": "Välj inga",
+    "message": "Avmarkera alla",
     "description": "Menu text; select context"
   },
   "select_title": {
@@ -1042,7 +1062,7 @@
     "description": "Error message"
   },
   "SERVER_FORBIDDEN": {
-    "message": "Förbjuden",
+    "message": "Åtkomst nekad",
     "description": "Error message"
   },
   "SERVER_UNAUTHORIZED": {
@@ -1058,19 +1078,19 @@
     "description": "dialog text"
   },
   "set_referrer": {
-    "message": "Ställ in hänvisning",
+    "message": "Ange hänvisningsadress",
     "description": "menu text"
   },
   "set_referrer_text": {
-    "message": "Ställ in ny hänvisning",
+    "message": "Ange en ny hänvisningsadress",
     "description": "dialog text"
   },
   "single_batchexamples": {
-    "message": "Batcher stöds, exempelvis:",
+    "message": "Exempel på en adress som hämtar en serie filer:",
     "description": "Header text; single window"
   },
   "single_header": {
-    "message": "Ange en hämtningswebbadress (länk) och andra alternativ",
+    "message": "Ange en hämtningslänk och välj övriga alternativ",
     "description": "Header text; single window"
   },
   "single_title": {
@@ -1078,7 +1098,7 @@
     "description": "Title of single window"
   },
   "sizeB": {
-    "message": "$S$B",
+    "message": "$S$ B",
     "description": "Size formatting; bytes",
     "placeholders": {
       "s": {
@@ -1088,7 +1108,7 @@
     }
   },
   "sizeGB": {
-    "message": "$S$GB",
+    "message": "$S$ GiB",
     "description": "Size formatting; giga bytes",
     "placeholders": {
       "s": {
@@ -1098,7 +1118,7 @@
     }
   },
   "sizeKB": {
-    "message": "$S$KB",
+    "message": "$S$ KiB",
     "description": "Size formatting; kilo bytes",
     "placeholders": {
       "s": {
@@ -1108,7 +1128,7 @@
     }
   },
   "sizeMB": {
-    "message": "$S$MB",
+    "message": "$S$ MiB",
     "description": "Size formatting; mega bytes",
     "placeholders": {
       "s": {
@@ -1118,7 +1138,7 @@
     }
   },
   "sizePB": {
-    "message": "$S$PB",
+    "message": "$S$ PiB",
     "description": "Size formatting; peta bytes (you never know)",
     "placeholders": {
       "s": {
@@ -1138,7 +1158,7 @@
     }
   },
   "sizes_large": {
-    "message": "Stor ($LOW$ - $HIGH$)",
+    "message": "Stor ($LOW$–$HIGH$)",
     "description": "Menu text; manager size column dropdown",
     "placeholders": {
       "high": {
@@ -1152,7 +1172,7 @@
     }
   },
   "sizes_medium": {
-    "message": "Medium ($LOW$ - $HIGH$)",
+    "message": "Medelstor ($LOW$–$HIGH$)",
     "description": "Menu text; manager size column dropdown",
     "placeholders": {
       "high": {
@@ -1180,7 +1200,7 @@
     }
   },
   "sizeTB": {
-    "message": "$S$TB",
+    "message": "$S$ TiB",
     "description": "Size formatting; tera bytes (you never know)",
     "placeholders": {
       "s": {
@@ -1207,8 +1227,16 @@
     "message": "Okänd",
     "description": "Status text; manager size column"
   },
+  "sort_ascending": {
+    "message": "Sortera stigande",
+    "description": "Menu label (e.g. Manager-Column Filters)"
+  },
+  "sort_descending": {
+    "message": "Sortera fallande",
+    "description": "Menu label (e.g. Manager-Column Filters)"
+  },
   "speedB": {
-    "message": "$SPEED$b/s",
+    "message": "$SPEED$ B/s",
     "description": "Speed formatting; bytes",
     "placeholders": {
       "speed": {
@@ -1218,7 +1246,7 @@
     }
   },
   "speedKB": {
-    "message": "$SPEED$KB/s",
+    "message": "$SPEED$ KiB/s",
     "description": "Speed formatting; kilo bytes",
     "placeholders": {
       "speed": {
@@ -1228,7 +1256,7 @@
     }
   },
   "speedMB": {
-    "message": "$SPEED$MB/s",
+    "message": "$SPEED$ MiB/s",
     "description": "Speed formatting; mega bytes",
     "placeholders": {
       "speed": {
@@ -1258,15 +1286,15 @@
     "description": "Column text; Title label (short)"
   },
   "toggle_selected_items": {
-    "message": "Växla markering för valda objekt",
+    "message": "Växla kryss för de markerade raderna",
     "description": "Menu text; select"
   },
   "tooltip_date": {
-    "message": "Tillagt datum",
+    "message": "Tillagd:",
     "description": "Tooltip text; manager/downloads"
   },
   "tooltip_eta": {
-    "message": "Återstående:",
+    "message": "Tid kvar:",
     "description": "Tooltip text; manager/downloads; Time"
   },
   "tooltip_from": {
@@ -1286,7 +1314,7 @@
     "description": "Tooltip text; manager/downloads"
   },
   "uncheck_selected_items": {
-    "message": "Avmarkera valda objekt",
+    "message": "Ta bort kryssen på de markerade raderna",
     "description": "Menu text; select"
   },
   "unlimited": {
