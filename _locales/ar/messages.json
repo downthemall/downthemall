@@ -1296,5 +1296,29 @@
   "USER_CANCELED": {
     "message": "ألغاها المستخدم",
     "description": "Error message"
+  },
+  "clear_filter": {
+    "message": "مسح عامل التصفية"
+  },
+  "colFileExtension": {
+    "message": "امتداد الملف"
+  },
+  "copy_download_url": {
+    "message": "نسخ رابط التنزيل"
+  },
+  "export_json": {
+    "message": "تصدير بصيغة JSON"
+  },
+  "invert_filter": {
+    "message": "عكس التصفية"
+  },
+  "renamer_pagetitle": {
+    "message": "نص عنوان الصفحة"
+  },
+  "sort_ascending": {
+    "message": "ترتيب تصاعدي"
+  },
+  "sort_descending": {
+    "message": "ترتيب تنازلي"
   }
 }
