@@ -50,8 +50,24 @@ export function lazy<T>(object: any, name: string, fun: (...any: any[]) => T) {
 
 export function none() { /* ignored */ }
 
+// Firefox refuses file names containing these in downloads.download():
+// unusual spaces and line breaks, then control and invisible format characters
+const REG_SPACES = /[\t\n\r\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f]/g;
+// eslint-disable-next-line no-control-regex, max-len
+const REG_INVISIBLE = /[\u0000-\u001f\u007f-\u009f\u00ad\u0600-\u0605\u061c\u06dd\u070f\u0890\u0891\u08e2\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff\ufff9-\ufffb\u{e0000}-\u{e007f}]/gu;
+
+function replaceUnusual(path: string) {
+  return path.replace(REG_SPACES, " ").replace(REG_INVISIBLE, "");
+}
+
+// downloads.download() in Firefox refuses these extensions, Firefox itself
+// appends ".download" to them
+export function firefoxFileName(name: string) {
+  return name.replace(/\.(?:desktop|lnk|local|scf|url)$/i, "$&.download");
+}
+
 export function sanitizePathGeneric(path: string) {
-  return path.
+  return replaceUnusual(path).
     replace(/:+/g, "ː").
     replace(/\?+/g, "_").
     replace(/\*+/g, "_").
@@ -59,7 +75,8 @@ export function sanitizePathGeneric(path: string) {
     replace(/>+/g, "▶").
     replace(/"+/g, "'").
     replace(/\|+/g, "¦").
-    replace(/[.\s]+$/g, "").
+    // Firefox refuses leading dots too
+    replace(/^[.\s]+|[.\s]+$/g, "").
     trim();
 }
 
@@ -69,7 +86,7 @@ const REG_RESERVED = new RegExp(
   "i");
 
 export function sanitizePathWindows(path: string) {
-  path = path.
+  path = replaceUnusual(path).
     replace(/:+/g, "ː").
     replace(/\?+/g, "_").
     replace(/\*+/g, "_").
@@ -187,8 +204,13 @@ export const parsePath = memoize(function parsePath(
     filter((e: string) => e && e !== ".");
 
   const name = path.endsWith("/") ? "" : pieces.pop() || "";
-  const idx = name.lastIndexOf(".");
+  let idx = name.lastIndexOf(".");
   let base = name;
+  // Firefox refuses spaces in an extension, "Mr. Smith" has none anyway
+  if (idx >= 0 && name.indexOf(" ", idx) >= 0) {
+    base = `${name.slice(0, idx)}\u2024${name.slice(idx + 1)}`;
+    idx = -1;
+  }
   let ext = "";
   if (idx >= 0) {
     base = sanitizePath(name.slice(0, idx));

@@ -5,7 +5,7 @@
 import { CHROME, downloads, DownloadOptions } from "../browser";
 import { Prefs, PrefWatcher } from "../prefs";
 import { PromiseSerializer } from "../pserializer";
-import { filterInSitu, parsePath } from "../util";
+import { filterInSitu, firefoxFileName, parsePath } from "../util";
 import { BaseDownload } from "./basedownload";
 // eslint-disable-next-line no-unused-vars
 import { Manager } from "./man";
@@ -137,7 +137,7 @@ export class Download extends BaseDownload {
         headers: [],
       };
       if (!CHROME) {
-        options.filename = this.dest.full;
+        options.filename = firefoxFileName(this.dest.full);
       }
       if (!CHROME && this.private) {
         options.incognito = true;
