@@ -101,3 +101,19 @@ describe("TextLinks", function() {
     equal(l.getAttribute("title"), l.title, "getAttribute title");
   });
 });
+
+describe("TextLinks trimming", function() {
+  it("keeps trailing underscores and hyphens", function() {
+    expect(getTextLinks("http://example.com/a_ http://example.com/b-")).
+      to.deep.equal(["http://example.com/a_", "http://example.com/b-"]);
+  });
+
+  it("drops a closing quote and a sentence period", function() {
+    expect(getTextLinks("<img src=\"http://example.com/a.jpg\" alt=\"\">")).
+      to.deep.equal(["http://example.com/a.jpg"]);
+    expect(getTextLinks("url(\"http://example.com/a.jpg\")")).
+      to.deep.equal(["http://example.com/a.jpg"]);
+    expect(getTextLinks("See http://example.com/a.jpg.")).
+      to.deep.equal(["http://example.com/a.jpg"]);
+  });
+});
