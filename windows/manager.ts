@@ -130,6 +130,11 @@ addEventListener("DOMContentLoaded", function dom() {
 });
 
 addEventListener("contextmenu", event => {
+  // keep the native menu in text fields, to copy and paste
+  const target = event.target as HTMLInputElement;
+  if (target.localName === "input" && target.type === "text") {
+    return true;
+  }
   event.preventDefault();
   return false;
 });
