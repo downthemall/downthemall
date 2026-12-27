@@ -159,11 +159,27 @@ export class PathInfo {
   }
 }
 
+// One percent-encoded UTF-8 character
+const REG_UTF8_ESCAPE = /%(?:[0-7][0-9a-f]|[cd][0-9a-f]%[89ab][0-9a-f]|e[0-9a-f](?:%[89ab][0-9a-f]){2}|f[0-4](?:%[89ab][0-9a-f]){3})/gi;
+
+// decodeURIComponent() throws on anything that is not UTF-8, e.g. "%B0%A1"
+// or a lone "%". Keep such sequences as they are.
+export function decodeSafe(str: string) {
+  return str.replace(REG_UTF8_ESCAPE, sequence => {
+    try {
+      return decodeURIComponent(sequence);
+    }
+    catch (ex) {
+      return sequence;
+    }
+  });
+}
+
 // XXX cleanup + test
 export const parsePath = memoize(function parsePath(
     path: string | URL): PathInfo {
   if (path instanceof URL) {
-    path = decodeURIComponent(path.pathname);
+    path = decodeSafe(path.pathname);
   }
   path = path.trim().replace(/\\/g, "/");
   const pieces = path.split("/").
