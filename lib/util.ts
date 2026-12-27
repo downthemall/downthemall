@@ -94,7 +94,6 @@ export function sanitizePathWindows(path: string) {
     replace(/>+/g, "▶").
     replace(/"+/g, "'").
     replace(/\|+/g, "¦").
-    replace(/#+/g, "♯").
     replace(/[.\s]+$/g, "").
     replace(REG_TRIMMORE, "");
   // Legacy file names

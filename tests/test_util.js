@@ -55,3 +55,9 @@ describe("Firefox file names", function() {
     expect(firefoxFileName("a.url.txt")).to.equal("a.url.txt");
   });
 });
+
+describe("sanitizePathWindows", function() {
+  it("keeps #", function() {
+    expect(sanitizePathWindows("#massdownload")).to.equal("#massdownload");
+  });
+});
