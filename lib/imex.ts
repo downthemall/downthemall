@@ -126,7 +126,12 @@ function importMeta4(data: string) {
 }
 
 function parseKV(current: BaseItem, line: string) {
-  const [k, v] = line.split("=", 2);
+  const sep = line.indexOf("=");
+  if (sep < 0) {
+    return;
+  }
+  const k = line.slice(0, sep);
+  const v = line.slice(sep + 1);
   switch (k.toLocaleLowerCase("en-US").trim()) {
   case "referer": {
     const refererUrls = getTextLinks(v);
@@ -160,10 +165,17 @@ function importJSON(data: string) {
         }
       }
 
-      if (i.referer && i.referer !== "") {
-        const referrer = new URL(i.referer).toString();
-        item.referrer = referrer;
-        item.referrer = urlToUsable(referrer);
+      // "referer" is accepted too, the import used to read only that
+      const ref = i.referrer || i.referer;
+      if (ref) {
+        try {
+          const referrer = new URL(ref).toString();
+          item.referrer = referrer;
+          item.usableReferrer = urlToUsable(referrer);
+        }
+        catch (ex) {
+          console.warn("Ignoring invalid referrer", ref);
+        }
       }
 
       if (i.subfolder && i.subfolder !== "") {
@@ -377,7 +389,7 @@ class JSONExporter implements Exporter {
         subfolder: item.subfolder || "",
         batch: item.batch || 0,
         idx: item.idx || 0,
-        referrer: item.referer || "",
+        referrer: item.referrer || "",
         mask: item.mask || "*name*.*ext",
         title: item.title || "",
         pageTitle: item.pageTitle || "",
