@@ -117,3 +117,10 @@ describe("TextLinks trimming", function() {
       to.deep.equal(["http://example.com/a.jpg"]);
   });
 });
+
+describe("TextLinks ports", function() {
+  it("keeps the path behind a port", function() {
+    expect(getTextLinks("http://example.com:8080/a http://localhost:80/b")).
+      to.deep.equal(["http://example.com:8080/a", "http://localhost:80/b"]);
+  });
+});
