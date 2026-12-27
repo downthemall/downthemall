@@ -2,6 +2,7 @@
 // License: MIT
 
 import {EventEmitter} from "../lib/events";
+import { keyName } from "../uikit/lib/util";
 // eslint-disable-next-line no-unused-vars
 import { ContextMenu } from "./contextmenu";
 import { runtime } from "../lib/browser";
@@ -78,7 +79,7 @@ export const Keys = new class extends EventEmitter {
       if (event.metaKey) {
         cls.push("META");
       }
-      cls.push(event.code);
+      cls.push(keyName(event));
       const evt = cls.map(e => e === this.accel ? "ACCEL" : e).join("-");
       if (this.emit(evt, event)) {
         event.preventDefault();

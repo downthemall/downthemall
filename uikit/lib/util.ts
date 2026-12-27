@@ -13,6 +13,15 @@ export function addClass(elem: HTMLElement, ...cls: string[]) {
   }
 }
 
+// Shortcuts follow the letter printed on the key (AZERTY, ...), with the key
+// position as fallback for non-latin layouts and Alt combinations.
+export function keyName(event: {key: string; code: string}) {
+  if (/^[a-z]$/i.test(event.key)) {
+    return `Key${event.key.toUpperCase()}`;
+  }
+  return event.code;
+}
+
 interface Timer {
   args: any[];
   id: number;
