@@ -5,7 +5,7 @@ import {DownloadTable} from "./manager/table";
 import {_, localize} from "../lib/i18n";
 import {Prefs} from "../lib/prefs";
 import PORT from "./manager/port";
-import { runtime } from "../lib/browser";
+import { runtime, windows } from "../lib/browser";
 import { Promised } from "../lib/util";
 import { PromiseSerializer } from "../lib/pserializer";
 import { Keys } from "./keys";
@@ -125,6 +125,24 @@ addEventListener("DOMContentLoaded", function dom() {
 
   Keys.on("ACCEL-KeyF", () => {
     $("#filter").focus();
+    return true;
+  });
+
+  let isPopup = false;
+  windows.getCurrent().then((w: {type?: string}) => {
+    isPopup = w.type === "popup";
+  }).catch(console.error);
+
+  Keys.on("Escape", () => {
+    // Esc belongs to an open dialog, menu or text field first
+    const active = document.activeElement as HTMLElement;
+    const menus = document.querySelectorAll<HTMLElement>(".context-menu");
+    if (!isPopup || document.querySelector(".modal-container") ||
+      (active && active.localName === "input") ||
+      Array.from(menus).some(m => m.style.left !== "-10000px")) {
+      return false;
+    }
+    close();
     return true;
   });
 });
