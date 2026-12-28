@@ -138,3 +138,24 @@ export function makeUniqueItems(items: any[][], mapping?: Function) {
   }
   return unique;
 }
+
+export type ItemOverride = [number, {
+  mask?: string;
+  referrer?: string;
+  usableReferrer?: string;
+}];
+
+// Per item values set in the selection window, by index into items
+export function applyOverrides(items: any[], overrides: ItemOverride[] = []) {
+  for (const [idx, override] of overrides) {
+    const item = items[idx];
+    if (!item) {
+      continue;
+    }
+    Object.assign(item, override);
+    if (!item.mask) {
+      // An emptied mask means: use the general one
+      item.mask = undefined;
+    }
+  }
+}

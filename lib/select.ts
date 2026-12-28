@@ -12,6 +12,7 @@ import { WindowStateTracker } from "./windowstatetracker";
 import { windows, CHROME } from "./browser";
 // eslint-disable-next-line no-unused-vars
 import { BaseItem } from "./item";
+import { applyOverrides } from "./item";
 
 interface BaseMatchedItem extends BaseItem {
   sidx?: number;
@@ -207,6 +208,7 @@ export async function select(links: BaseItem[], media: BaseItem[]) {
       const {items, options} = await done;
       const selectedIndexes = new Set<number>(items);
       const selectedList = (options.type === "links" ? links : media);
+      applyOverrides(selectedList, options.overrides);
       const selectedItems = selectedList.filter(
         (item: BaseItem, idx: number) => selectedIndexes.has(idx));
       for (const [filter, override] of overrides) {

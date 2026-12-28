@@ -43,7 +43,9 @@ export const Prefs = new class extends EventEmitter {
 
   async "get"(key: string, defaultValue?: any) {
     const prefs = await this[PREFS];
-    return prefs[key] || defaultValue;
+    const value = prefs[key];
+    // false and 0 are valid user choices, only fall back when unset
+    return value === undefined || value === null ? defaultValue : value;
   }
 
   *[Symbol.iterator]() {

@@ -19,7 +19,7 @@ RegExp.prototype.toJSON = function() {
 const textlinks = new XRegExp(
   // eslint-disable-next-line max-len
   "\\b(?:(?:h(?:x+|tt)?ps?|f(?:x+|t)p):\\/\\/(?:[\\pL\\pN\\pS]+?:[\\pL\\pN\\pS]+?@)?|www\\d?\\.)" +
-  "[\\d\\w.-]+\\.?(?:\\/[\\p{N}\\p{L}\\pP\\pS]*)?",
+  "[\\d\\w.-]+(?::\\d+)?\\.?(?:\\/[\\p{N}\\p{L}\\pP\\pS]*)?",
   "giu");
 
 console.log(JSON.stringify({

@@ -21,10 +21,13 @@ import { $ } from "./winutil";
 // eslint-disable-next-line no-unused-vars
 import { BaseItem } from "../lib/item";
 // eslint-disable-next-line no-unused-vars
+import { ItemOverride } from "../lib/item";
+// eslint-disable-next-line no-unused-vars
 import { ItemDelta } from "../lib/select";
 // eslint-disable-next-line no-unused-vars
 import { TableConfig } from "../uikit/lib/config";
 import { parsePath, validateSubFolder as validateSubfolder } from "../lib/util";
+import { decodeSafe } from "../lib/util";
 import "./theme";
 
 const PORT: RawPort = runtime.connect(null, { name: "select" });
@@ -55,6 +58,7 @@ interface BaseMatchedItem extends BaseItem {
   matched?: string | null;
   rowid: number;
   guessedExtension?: string | null;
+  override?: ItemOverride[1];
 }
 
 function clearErrors() {
@@ -364,7 +368,9 @@ class SelectionTable extends VirtualTable {
         const newmask = await ModalDialog.prompt(
           _("set_mask"), _("set_mask_text"), oldmask);
         for (const r of this.selection) {
-          this.items.at(r).mask = newmask;
+          const item = this.items.at(r);
+          item.mask = newmask;
+          item.override = {...item.override, mask: newmask};
           this.invalidateRow(r);
         }
       }
@@ -396,9 +402,10 @@ class SelectionTable extends VirtualTable {
         try {
           let ref;
           if (!newref) {
+            // not undefined, which would get lost in the message
             ref = {
-              referrer: undefined,
-              usableReferrer: undefined,
+              referrer: "",
+              usableReferrer: "",
             };
           }
           else {
@@ -406,11 +413,13 @@ class SelectionTable extends VirtualTable {
             u.hash = "";
             ref = {
               referrer: u.toString(),
-              usableReferrer: decodeURIComponent(u.toString()),
+              usableReferrer: decodeSafe(u.toString()),
             };
           }
           for (const r of this.selection) {
-            Object.assign(this.items.at(r), ref);
+            const item = this.items.at(r);
+            Object.assign(item, ref);
+            item.override = {...item.override, ...ref};
             this.invalidateRow(r);
           }
         }
@@ -739,10 +748,15 @@ async function download(paused = false) {
     if (!paused) {
       await Prefs.set("add-paused", false);
     }
+    const overrides: ItemOverride[] = [];
+    for (const item of Table.items.filter(i => !!i.override)) {
+      overrides.push([item.backIdx, item.override as ItemOverride[1]]);
+    }
     PORT.postMessage({
       msg: "queue",
       items,
       options: {
+        overrides,
         type: Table.type,
         paused,
         mask,
@@ -924,6 +938,11 @@ addEventListener("DOMContentLoaded", function dom() {
 });
 
 addEventListener("contextmenu", event => {
+  // keep the native menu in text fields, to copy and paste
+  const target = event.target as HTMLInputElement;
+  if (target.localName === "input" && target.type === "text") {
+    return true;
+  }
   event.preventDefault();
   return false;
 });
