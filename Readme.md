@@ -46,7 +46,7 @@ You will want to run `yarn` to install the development dependencies such as webp
 Just use your favorite text editor to edit the files.
 
 You will want to run `yarn watch`.
-This will run the webpack bundler in watch mode, transpiling the TypeScript to Javascript and updating bundles as you change the source.
+This will run the webpack bundler in watch mode, transpiling the TypeScript to JavaScript and updating bundles as you change the source.
 
 Please note: You have to run `yarn watch` or `yarn build` (at least once) as it builds the actual script bundles.
 
